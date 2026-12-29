@@ -1,3 +1,4 @@
+
 name: Build Flutter APK
 
 on:
@@ -12,12 +13,15 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+
+      - name: Generate Android project
+        run: flutter create --platforms=android .
 
       - name: Install dependencies
         run: flutter pub get
